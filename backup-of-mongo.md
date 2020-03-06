@@ -2,13 +2,11 @@
 
 You need to copy the mongodb from the docker volume to the host (your server)
 you can use the following code
-
-`docker exec annotator_mongodb mongodump --db flask --out /home/mongodb_coco_backup`
-
-`docker cp annotator_mongodb:/home/mongodb_coco_backup/flask /home/coco_backup/`
-
-`mv /home/coco_backup/flask /home/coco_backup/flask_`date +%Y%m%d_%H%M%S` `
-
+```
+/usr/bin/docker exec annotator_mongodb mongodump --db flask --out /home/mongodb_coco_backup
+/usr/bin/docker cp annotator_mongodb:/home/mongodb_coco_backup/flask /home/coco_backup/
+mv /home/coco_backup/flask /home/coco_backup/flask_`date +%Y%m%d_%H%M%S` 
+```
 
 ### Step 2: automation
 
