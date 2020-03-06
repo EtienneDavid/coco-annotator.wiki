@@ -18,9 +18,13 @@ Save the file in a bash file then
 
 then you will add the following lines:
 
-`0 4,12,18 * * * /bin/bash -c "/home/save_mongo.sh"`
-
-`15 4 * * * /bin/bash -c "ls -t /home/coco_backup | head -n -12 | xargs rm -r --"`
+```
+MAILTO=""
+HOME=/
+SHELL=/bin/bash
+0 4,12,18 * * * /bin/bash /home/mongo.sh > /var/log/backup.log 2>&1
+15 4 * * * ls -t /home/coco_backup | head -n -12 | xargs rm -r -- > /var/log/cleaner.log 2>&1
+```
 
 Three times per day it will dump the mongodb
 one time per day it will keep only the 12 most recent dump (3 days)
