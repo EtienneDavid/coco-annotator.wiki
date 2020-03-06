@@ -4,8 +4,10 @@ You need to copy the mongodb from the docker volume to the host (your server)
 you can use the following code
 
 `docker exec annotator_mongodb mongodump --db flask --out /home/mongodb_coco_backup`
+
 `docker cp annotator_mongodb:/home/mongodb_coco_backup/flask /home/coco_backup/`
-`mv /home/coco_backup/flask /home/coco_backup/flask_`date +%Y%m%d_%H%M%S``
+
+`mv /home/coco_backup/flask /home/coco_backup/flask_`date +%Y%m%d_%H%M%S` `
 
 
 ### Step 2: automation
@@ -17,6 +19,7 @@ Save the file in a bash file then
 then you will add the following lines:
 
 `0 4,12,18 * * * /bin/bash -c "/home/save_mongo.sh"`
+
 `15 4 * * * /bin/bash -c "ls -t /home/coco_backup | head -n -12 | xargs rm -r --"`
 
 Three times per day it will dump the mongodb
